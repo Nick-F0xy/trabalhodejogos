@@ -1,4 +1,5 @@
 # 1. **Sky jump** 
+#### Equipe: Nícolas Medeiros Souza, Miguel Rafael Marques dos Reis
 ## 2. Nosso jogador caiu de um precipício e agora tem que pular de ilha em busca do caminho pra casa.
 ## 3. O objetivo é pegar o máximo de moedas possíveis para voltar para casa. 
 ### 4. Se mover para direita(seta pra direita), esquerda(seta para esquerda), pular(espaço)
