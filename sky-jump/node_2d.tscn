@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://r3hxfcohm3iq"]
+
+[ext_resource type="Script" uid="uid://d4ij3dk31sbd3" path="res://node_2d.gd" id="1_0e48y"]
+[ext_resource type="FontFile" uid="uid://di70020qi6co2" path="res://arquivos/Diary Story.otf" id="1_wtcfe"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lkgln"]
+bg_color = Color(0.627451, 0, 0.14117648, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wj1es"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f46q7"]
+bg_color = Color(0.3137255, 0.30588236, 0.28627452, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0e48y"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wtcfe"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_epypp"]
+bg_color = Color(0.3137255, 0.30588236, 0.28627452, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0hol4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d21ai"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kdubu"]
+bg_color = Color(0.3137255, 0.30588236, 0.28627452, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q6r6c"]
+
+[node name="Menu" type="Control" unique_id=1894254894]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0e48y")
+
+[node name="Panel" type="Panel" parent="." unique_id=958866055]
+layout_mode = 0
+offset_right = 450.0
+offset_bottom = 650.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_lkgln")
+
+[node name="Label" type="Label" parent="." unique_id=870370785]
+layout_mode = 0
+offset_left = 83.0
+offset_top = 41.0
+offset_right = 368.0
+offset_bottom = 308.0
+theme_override_colors/font_color = Color(0.9126822, 0.6284852, 3.85046e-07, 1)
+theme_override_constants/line_spacing = 3
+theme_override_fonts/font = ExtResource("1_wtcfe")
+theme_override_font_sizes/font_size = 120
+text = " SKY 
+JUMP"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2000410924]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 366.0
+offset_right = 359.0
+offset_bottom = 629.0
+theme_override_constants/separation = 20
+
+[node name="Jogar" type="Button" parent="VBoxContainer" unique_id=1333717553]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_wtcfe")
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_wj1es")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_f46q7")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0e48y")
+text = "Jogar"
+
+[node name="Sair" type="Button" parent="VBoxContainer" unique_id=546325812]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_wtcfe")
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_wtcfe")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_epypp")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0hol4")
+text = "Sair"
+
+[node name="Créditos" type="Button" parent="VBoxContainer" unique_id=458398707]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_wtcfe")
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_d21ai")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kdubu")
+theme_override_styles/hover = SubResource("StyleBoxFlat_q6r6c")
+text = "Créditos ⭐"
+
+[connection signal="pressed" from="VBoxContainer/Créditos" to="." method="_on_créditos_pressed"]
