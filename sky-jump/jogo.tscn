@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://bkspvnhjmapcm"]
+
+[ext_resource type="Script" uid="uid://r0wbxx1olxa4" path="res://player.gd" id="1_yq54j"]
+[ext_resource type="Texture2D" uid="uid://d3dvlicqreggg" path="res://arquivos/animação personagem.png" id="2_1ap6j"]
+[ext_resource type="Script" uid="uid://dd4215ss6fn1" path="res://parallax_background.gd" id="3_8c340"]
+[ext_resource type="Texture2D" uid="uid://cfqpbdiwoogn4" path="res://arquivos/Céu.png" id="3_qn35j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f46q7"]
+size = Vector2(61, 66)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8c340"]
+atlas = ExtResource("2_1ap6j")
+region = Rect2(20, 0, 171, 207)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_45nkh"]
+atlas = ExtResource("2_1ap6j")
+region = Rect2(191, 0, 171, 207)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ysdx3"]
+atlas = ExtResource("2_1ap6j")
+region = Rect2(191, 210, 171, 207)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lkgln"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8c340")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_45nkh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ysdx3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wj1es"]
+size = Vector2(447, 23)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lkgln"]
+size = Vector2(15, 649)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jdlmr"]
+size = Vector2(16, 650)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8lbgu"]
+size = Vector2(448, 15)
+
+[node name="Jogo" type="Node2D" unique_id=1109361911]
+
+[node name="player" type="CharacterBody2D" parent="." unique_id=68331001]
+position = Vector2(230, 570)
+script = ExtResource("1_yq54j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=353072127]
+position = Vector2(-9.5, -7)
+shape = SubResource("RectangleShape2D_f46q7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="player" unique_id=350363849]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_lkgln")
+
+[node name="paredes" type="StaticBody2D" parent="." unique_id=2131202375]
+position = Vector2(223, 21)
+
+[node name="cima" type="CollisionShape2D" parent="paredes" unique_id=1763403220]
+position = Vector2(4.5, -9.5)
+shape = SubResource("RectangleShape2D_wj1es")
+debug_color = Color(0, 0.6, 0.7019608, 0.41960785)
+
+[node name="esq" type="CollisionShape2D" parent="paredes" unique_id=1294947130]
+position = Vector2(-213.5, 305.5)
+shape = SubResource("RectangleShape2D_lkgln")
+debug_color = Color(0, 0.6, 0.7019608, 0.41960785)
+
+[node name="dir" type="CollisionShape2D" parent="paredes" unique_id=1427990898]
+position = Vector2(219, 305)
+shape = SubResource("RectangleShape2D_jdlmr")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1953921298]
+script = ExtResource("3_8c340")
+
+[node name="Fundo céu" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1474379711]
+motion_mirroring = Vector2(0, 640)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Fundo céu" unique_id=2119761630]
+position = Vector2(227, 502)
+scale = Vector2(0.23592106, 1.006)
+texture = ExtResource("3_qn35j")
+
+[node name="gerador de moedas" type="Node2D" parent="." unique_id=366049157]
+position = Vector2(0, 2)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=135994432]
+
+[node name="fim do jogo" type="CanvasLayer" parent="." unique_id=236943398]
+
+[node name="Morte" type="StaticBody2D" parent="." unique_id=1534551557]
+
+[node name="baixo" type="CollisionShape2D" parent="Morte" unique_id=1647630725]
+position = Vector2(226, 640.5)
+shape = SubResource("RectangleShape2D_8lbgu")
+debug_color = Color(0.9937001, 0, 0.24056926, 0.41960785)

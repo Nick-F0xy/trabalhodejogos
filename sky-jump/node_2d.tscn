@@ -93,4 +93,6 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_kdubu")
 theme_override_styles/hover = SubResource("StyleBoxFlat_q6r6c")
 text = "Créditos ⭐"
 
+[connection signal="pressed" from="VBoxContainer/Jogar" to="." method="_on_jogar_pressed"]
+[connection signal="pressed" from="VBoxContainer/Sair" to="." method="_on_sair_pressed"]
 [connection signal="pressed" from="VBoxContainer/Créditos" to="." method="_on_créditos_pressed"]
