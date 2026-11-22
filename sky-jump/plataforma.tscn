@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bogpgap4j3mlx"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_3am5b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bon5w"]
+size = Vector2(136, 39)
+
+[node name="plataforma" type="StaticBody2D" unique_id=748007033]
+position = Vector2(222, 599)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1571781588]
+scale = Vector2(135, 39.999996)
+texture = SubResource("CanvasTexture_3am5b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=942189145]
+shape = SubResource("RectangleShape2D_bon5w")
+debug_color = Color(0.31416887, 0.62632114, 0, 0.41960785)

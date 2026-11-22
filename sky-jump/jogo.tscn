@@ -1,38 +1,48 @@
 [gd_scene format=3 uid="uid://bkspvnhjmapcm"]
 
+[ext_resource type="Script" uid="uid://ddg2l8pfv81qp" path="res://jogo.gd" id="1_8c340"]
 [ext_resource type="Script" uid="uid://r0wbxx1olxa4" path="res://player.gd" id="1_yq54j"]
-[ext_resource type="Texture2D" uid="uid://d3dvlicqreggg" path="res://arquivos/animação personagem.png" id="2_1ap6j"]
+[ext_resource type="Texture2D" uid="uid://csq0f27gjhmxr" path="res://arquivos/sprites_padronizados_10_quadros.png" id="2_1ap6j"]
 [ext_resource type="Script" uid="uid://dd4215ss6fn1" path="res://parallax_background.gd" id="3_8c340"]
 [ext_resource type="Texture2D" uid="uid://cfqpbdiwoogn4" path="res://arquivos/Céu.png" id="3_qn35j"]
+[ext_resource type="PackedScene" uid="uid://bogpgap4j3mlx" path="res://plataforma.tscn" id="6_45nkh"]
+[ext_resource type="Script" uid="uid://b6bmokknysyhk" path="res://gerador_de_plataformas.gd" id="6_ysdx3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f46q7"]
-size = Vector2(61, 66)
+size = Vector2(73, 68)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ap6j"]
+atlas = ExtResource("2_1ap6j")
+region = Rect2(384, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qn35j"]
+atlas = ExtResource("2_1ap6j")
+region = Rect2(576, 0, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8c340"]
 atlas = ExtResource("2_1ap6j")
-region = Rect2(20, 0, 171, 207)
+region = Rect2(576, 192, 192, 192)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_45nkh"]
 atlas = ExtResource("2_1ap6j")
-region = Rect2(191, 0, 171, 207)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ysdx3"]
-atlas = ExtResource("2_1ap6j")
-region = Rect2(191, 210, 171, 207)
+region = Rect2(0, 0, 192, 192)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_lkgln"]
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_1ap6j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qn35j")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_8c340")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_45nkh")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ysdx3")
 }],
-"loop": 1,
+"loop": true,
 "name": &"default",
 "speed": 5.0
 }]
@@ -50,18 +60,23 @@ size = Vector2(16, 650)
 size = Vector2(448, 15)
 
 [node name="Jogo" type="Node2D" unique_id=1109361911]
+script = ExtResource("1_8c340")
 
 [node name="player" type="CharacterBody2D" parent="." unique_id=68331001]
 position = Vector2(230, 570)
 script = ExtResource("1_yq54j")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="player" unique_id=353072127]
-position = Vector2(-9.5, -7)
+position = Vector2(-8.5, -6)
 shape = SubResource("RectangleShape2D_f46q7")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="player" unique_id=350363849]
-scale = Vector2(0.5, 0.5)
+position = Vector2(-8.5, -6.000002)
+scale = Vector2(0.41145834, 0.3958337)
 sprite_frames = SubResource("SpriteFrames_lkgln")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1436128774]
+position = Vector2(230, 570)
 
 [node name="paredes" type="StaticBody2D" parent="." unique_id=2131202375]
 position = Vector2(223, 21)
@@ -69,6 +84,7 @@ position = Vector2(223, 21)
 [node name="cima" type="CollisionShape2D" parent="paredes" unique_id=1763403220]
 position = Vector2(4.5, -9.5)
 shape = SubResource("RectangleShape2D_wj1es")
+disabled = true
 debug_color = Color(0, 0.6, 0.7019608, 0.41960785)
 
 [node name="esq" type="CollisionShape2D" parent="paredes" unique_id=1294947130]
@@ -84,6 +100,7 @@ shape = SubResource("RectangleShape2D_jdlmr")
 script = ExtResource("3_8c340")
 
 [node name="Fundo céu" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1474379711]
+motion_scale = Vector2(0.3, 0.3)
 motion_mirroring = Vector2(0, 640)
 
 [node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/Fundo céu" unique_id=2119761630]
@@ -94,11 +111,19 @@ texture = ExtResource("3_qn35j")
 [node name="gerador de moedas" type="Node2D" parent="." unique_id=366049157]
 position = Vector2(0, 2)
 
+[node name="gerador_de_plataformas" type="Node2D" parent="." unique_id=60016712]
+script = ExtResource("6_ysdx3")
+plataforma_scene = ExtResource("6_45nkh")
+
+[node name="Plataformas" type="Node2D" parent="." unique_id=352135613]
+
+[node name="PlataformaInicial" parent="Plataformas" unique_id=748007033 instance=ExtResource("6_45nkh")]
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=135994432]
 
 [node name="fim do jogo" type="CanvasLayer" parent="." unique_id=236943398]
 
-[node name="Morte" type="StaticBody2D" parent="." unique_id=1534551557]
+[node name="Morte" type="Area2D" parent="." unique_id=97522664]
 
 [node name="baixo" type="CollisionShape2D" parent="Morte" unique_id=1647630725]
 position = Vector2(226, 640.5)
