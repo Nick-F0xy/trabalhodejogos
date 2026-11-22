@@ -45,10 +45,6 @@ func _process(delta: float):
 	# Detecta o primeiro pulo
 	if player.ja_pulou and not inicio_ativado:
 		inicio_ativado = true
-
-		# Remove a plataforma inicial
-		plataforma_inicial.queue_free()
-
 		# Ativa o gerador
 		gerador.ativar()
 func _on_morte_body_entered(body):

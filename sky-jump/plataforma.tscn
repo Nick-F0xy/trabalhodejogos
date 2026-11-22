@@ -1,17 +1,31 @@
 [gd_scene format=3 uid="uid://bogpgap4j3mlx"]
 
-[sub_resource type="CanvasTexture" id="CanvasTexture_3am5b"]
+[ext_resource type="Script" uid="uid://dc7yhwa3jh1ma" path="res://plataforma.gd" id="1_1v4vm"]
+[ext_resource type="Texture2D" uid="uid://be88cyjcjr0tc" path="res://arquivos/image-removebg-preview-removebg-preview.png" id="1_bon5w"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bon5w"]
-size = Vector2(136, 39)
+size = Vector2(133, 31.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1v4vm"]
+size = Vector2(133, 33)
 
 [node name="plataforma" type="StaticBody2D" unique_id=748007033]
 position = Vector2(222, 599)
+script = ExtResource("1_1v4vm")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1571781588]
-scale = Vector2(135, 39.999996)
-texture = SubResource("CanvasTexture_3am5b")
+position = Vector2(-1.4999986, -10.000003)
+scale = Vector2(1.0915492, 0.7978142)
+texture = ExtResource("1_bon5w")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=942189145]
+position = Vector2(-1.5, 3.75)
 shape = SubResource("RectangleShape2D_bon5w")
 debug_color = Color(0.31416887, 0.62632114, 0, 0.41960785)
+
+[node name="Detector" type="Area2D" parent="." unique_id=2025913873]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detector" unique_id=792990952]
+position = Vector2(-1.5, 3.5)
+shape = SubResource("RectangleShape2D_1v4vm")
+debug_color = Color(0.9719083, 0, 0.44799322, 0.41960785)
