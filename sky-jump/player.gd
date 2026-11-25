@@ -30,7 +30,14 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-	# Verificação do pulo
+	for i in range(get_slide_collision_count()):
+		var collision = get_slide_collision(i)
+		var collider = collision.get_collider()
+		
+		# Se o objeto tocado tiver a função de sumir, ela inicia o cronômetro
+		if collider and collider.has_method("iniciar_desaparecimento"):
+			collider.iniciar_desaparecimento()
+
 	if not is_on_floor():
 		pulando = true
 	else:

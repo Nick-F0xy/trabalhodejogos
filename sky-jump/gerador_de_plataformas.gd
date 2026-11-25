@@ -1,7 +1,7 @@
 extends Node2D
 
 @export var plataforma_scene: PackedScene
-
+@export var moeda_scene: PackedScene
 @onready var player = get_parent().get_node("player")
 @onready var plataformas = get_parent().get_node("Plataformas")
 @onready var camera = get_parent().get_node("Camera2D")
@@ -54,7 +54,6 @@ func gerar_ate_limite():
 
 
 func criar_plataforma(altura: float):
-
 	var plataforma = plataforma_scene.instantiate()
 
 	plataformas.add_child(plataforma)
@@ -77,5 +76,10 @@ func criar_plataforma(altura: float):
 	)
 	
 	plataforma.global_position = Vector2(posicao_x, altura)
+
+	if moeda_scene and randf() > 0.4:
+		var moeda = moeda_scene.instantiate()
+		plataformas.add_child(moeda)
+		moeda.global_position = Vector2(posicao_x, altura - 40.0)
 
 	indice_plataforma += 1

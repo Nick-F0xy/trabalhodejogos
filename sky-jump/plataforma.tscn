@@ -29,3 +29,5 @@ debug_color = Color(0.31416887, 0.62632114, 0, 0.41960785)
 position = Vector2(-1.5, 3.5)
 shape = SubResource("RectangleShape2D_1v4vm")
 debug_color = Color(0.9719083, 0, 0.44799322, 0.41960785)
+
+[node name="Timer" type="Timer" parent="." unique_id=1933346875]

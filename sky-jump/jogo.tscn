@@ -7,6 +7,10 @@
 [ext_resource type="Texture2D" uid="uid://cfqpbdiwoogn4" path="res://arquivos/Céu.png" id="3_qn35j"]
 [ext_resource type="PackedScene" uid="uid://bogpgap4j3mlx" path="res://plataforma.tscn" id="6_45nkh"]
 [ext_resource type="Script" uid="uid://b6bmokknysyhk" path="res://gerador_de_plataformas.gd" id="6_ysdx3"]
+[ext_resource type="PackedScene" uid="uid://bnxy4nymlkbda" path="res://moeda.tscn" id="8_mtw28"]
+[ext_resource type="Script" uid="uid://dy74pek8h6f0e" path="res://fim_do_jogo.gd" id="8_t8pok"]
+[ext_resource type="FontFile" uid="uid://dpbgfc22mnbo5" path="res://arquivos/KiriFont.otf" id="9_mtw28"]
+[ext_resource type="Script" uid="uid://7cvghlbj608g" path="res://vitoria.gd" id="11_orj5g"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f46q7"]
 size = Vector2(73, 68)
@@ -55,6 +59,9 @@ size = Vector2(15, 649)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jdlmr"]
 size = Vector2(16, 650)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_orj5g"]
+bg_color = Color(0.36075783, 0, 0.0813229, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8lbgu"]
 size = Vector2(448, 15)
@@ -114,6 +121,7 @@ position = Vector2(0, 2)
 [node name="gerador_de_plataformas" type="Node2D" parent="." unique_id=60016712]
 script = ExtResource("6_ysdx3")
 plataforma_scene = ExtResource("6_45nkh")
+moeda_scene = ExtResource("8_mtw28")
 
 [node name="Plataformas" type="Node2D" parent="." unique_id=352135613]
 
@@ -121,7 +129,97 @@ plataforma_scene = ExtResource("6_45nkh")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=135994432]
 
-[node name="fim do jogo" type="CanvasLayer" parent="." unique_id=236943398]
+[node name="PlacarLabel" type="Label" parent="CanvasLayer" unique_id=748633779]
+offset_left = 9.0
+offset_right = 81.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 22
+text = "Moedas: 0 / 2"
+
+[node name="fim do jogo" type="Control" parent="CanvasLayer" unique_id=878821230]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("8_t8pok")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/fim do jogo" unique_id=598945040]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 2.181
+anchor_bottom = 1.651
+offset_top = -24.0
+offset_right = 371.76
+offset_bottom = 1233.96
+color = Color(0.36078432, 0, 0.08235294, 1)
+
+[node name="Label" type="Label" parent="CanvasLayer/fim do jogo" unique_id=962091055]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 115.0
+offset_right = 410.0
+offset_bottom = 332.0
+theme_override_fonts/font = ExtResource("9_mtw28")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxFlat_orj5g")
+text = "Ruins 
+pra caramba
+skskks
+
+(Brincadeira)"
+horizontal_alignment = 1
+
+[node name="BotaoReiniciar" type="Button" parent="CanvasLayer/fim do jogo" unique_id=103604558]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 508.0
+offset_right = 371.0
+offset_bottom = 567.0
+theme_override_font_sizes/font_size = 37
+text = "Tenta de novo :)"
+
+[node name="vitoria" type="Control" parent="CanvasLayer" unique_id=1189715866]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("11_orj5g")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/vitoria" unique_id=468178625]
+layout_mode = 0
+offset_left = -39.0
+offset_top = -31.0
+offset_right = 473.0
+offset_bottom = 1274.0
+color = Color(0.36078432, 0, 0.08235294, 1)
+
+[node name="Label" type="Label" parent="CanvasLayer/vitoria" unique_id=1348307646]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 211.0
+offset_right = 438.0
+offset_bottom = 360.0
+theme_override_fonts/font = ExtResource("9_mtw28")
+theme_override_font_sizes/font_size = 34
+text = "AEEEEEEEEEEEEEE
+
+Jogador(a) 
+
+caro(a)"
+horizontal_alignment = 1
+
+[node name="BotaoReiniciar" type="Button" parent="CanvasLayer/vitoria" unique_id=1141541316]
+layout_mode = 0
+offset_left = 66.0
+offset_top = 475.0
+offset_right = 382.0
+offset_bottom = 506.0
+theme_override_font_sizes/font_size = 29
+text = "jogar sério agora né"
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=236943398]
 
 [node name="Morte" type="Area2D" parent="." unique_id=97522664]
 
